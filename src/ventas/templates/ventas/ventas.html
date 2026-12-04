@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ title|default:"Ventas" }}</title>
+</head>
+<body>
+    <h1>{{ title|default:"Gestión de Ventas" }}</h1>
+
+    {% if messages %}
+        <ul>
+            {% for message in messages %}
+                <li><strong>{{ message }}</strong></li>
+            {% endfor %}
+        </ul>
+    {% endif %}
+
+    <section>
+        <h2>Lista de Productos</h2>
+
+        <form method="GET" action="{% url 'ventas:lista' %}">
+            <label for="q">Buscar producto:</label>
+            <input type="text" id="q" name="q" value="{{ query }}" placeholder="Título, descripción, color...">
+            <button type="submit">Buscar</button>
+            {% if query %}
+                <a href="{% url 'ventas:lista' %}">Limpiar</a>
+            {% endif %}
+        </form>
+
+        <br>
+
+        {% if productos %}
+            <table border="1" cellpadding="6">
+                <thead>
+                    <tr>
+                        <th>Producto</th>
+                        <th>Precio</th>
+                        <th>Descripción</th>
+                        <th>Vendedor</th>
+                        <th>Color</th>
+                        <th>Agregar al carrito</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for producto in productos %}
+                        <tr>
+                            <td>
+                                <a href="{% url 'ventas:detalle_producto' producto.slug %}">
+                                    {{ producto.title }}
+                                </a>
+                            </td>
+                            <td>${{ producto.price|floatformat:2 }}</td>
+                            <td>{{ producto.description }}</td>
+                            <td>{{ producto.seller }}</td>
+                            <td>{{ producto.color }}</td>
+                            <td>
+                                <form method="POST" action="{% url 'ventas:agregar_al_carrito' producto.pk %}">
+                                    {% csrf_token %}
+                                    <label for="cantidad-{{ producto.pk }}">Cant:</label>
+                                    <input
+                                        type="number"
+                                        id="cantidad-{{ producto.pk }}"
+                                        name="cantidad"
+                                        value="1"
+                                        min="1"
+                                    >
+                                    <button type="submit">Agregar al carrito</button>
+                                </form>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        {% else %}
+            <p>No hay productos disponibles por el momento.</p>
+        {% endif %}
+    </section>
+
+    <hr>
+
+    <section>
+        <h2>Carrito de Compras</h2>
+
+        {% if carrito_items %}
+            <table border="1" cellpadding="6">
+                <thead>
+                    <tr>
+                        <th>Producto</th>
+                        <th>Precio unitario</th>
+                        <th>Cantidad</th>
+                        <th>Subtotal</th>
+                        <th>Acción</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in carrito_items %}
+                        <tr>
+                            <td>{{ item.producto.title }}</td>
+                            <td>${{ item.producto.price|floatformat:2 }}</td>
+                            <td>{{ item.cantidad }}</td>
+                            <td>${{ item.subtotal|floatformat:2 }}</td>
+                            <td>
+                                <form method="POST" action="{% url 'ventas:eliminar_del_carrito' item.producto.pk %}">
+                                    {% csrf_token %}
+                                    <button type="submit">Quitar</button>
+                                </form>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+
+            <p><strong>Total a pagar: ${{ total_carrito|floatformat:2 }}</strong></p>
+
+            <form method="POST" action="{% url 'ventas:vaciar_carrito' %}">
+                {% csrf_token %}
+                <button type="submit">Vaciar carrito</button>
+            </form>
+        {% else %}
+            <p>Tu carrito de compras está vacío.</p>
+        {% endif %}
+    </section>
+
+    <hr>
+
+    <section>
+        <h2>Formulario de Pedido</h2>
+
+        <form method="POST" action="{% url 'ventas:procesar_pedido' %}">
+            {% csrf_token %}
+            <p>
+                <label for="nombre">Nombre completo:</label><br>
+                <input type="text" id="nombre" name="nombre" required>
+            </p>
+            <p>
+                <label for="correo">Correo electrónico:</label><br>
+                <input type="email" id="correo" name="correo" required>
+            </p>
+            <p>
+                <label for="direccion">Dirección de envío:</label><br>
+                <textarea id="direccion" name="direccion" rows="3" cols="40" required></textarea>
+            </p>
+            <button type="submit">Procesar pedido</button>
+        </form>
+    </section>
+</body>
+</html>

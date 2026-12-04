@@ -1,0 +1,13 @@
+{% include "ecommerce/messages.html" %}
+
+<h1>Eliminar: {{product.title}}</h1>
+
+<form method="POST" action="">
+  {% csrf_token %}
+  <!--Para seguridad de request valido -->
+  Estas seguro que quieres eliminar este producto?
+  <!--Renderizar el formulario -->
+  <input type="submit" value="Eliminar" />
+  <a href="/ecommerce/{{product.id}}">Cancelar</a>
+  <!-- Boton de submit -->
+</form>

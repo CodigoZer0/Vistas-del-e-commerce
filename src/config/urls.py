@@ -18,11 +18,18 @@ Including another URLconf
 from django.conf import settings
 from django.contrib import admin
 from django.urls import include, path
+from django.views.generic import RedirectView, TemplateView
 
 urlpatterns = [
     path("up/", include("up.urls")),
     path("", include("pages.urls")),
+    path("ecommerce/", include("ecommerce.urls")), # Agregado, poner en path el endpoint correspondiente
+    path("products/", include("products.urls")), # Agregado, poner en path el endpoint correspondiente
+    path("analytics/", include("analytics.urls")),
+    path("ventas/", include("ventas.urls")),
     path("admin/", admin.site.urls),
+    path("about/", TemplateView.as_view(template_name="about.html")), #Recordar que sitios estaticos es mejor ponerlos siempre en URLS
+    path("about-us/", RedirectView.as_view(url="/about/")),
 ]
 if not settings.TESTING:
     urlpatterns = [

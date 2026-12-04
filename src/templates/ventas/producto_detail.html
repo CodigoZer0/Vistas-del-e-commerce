@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ title|default:object.title }}</title>
+</head>
+<body>
+    {% if title %}
+        <h1>{{ title }}</h1>
+    {% endif %}
+
+    <h2>{{ object.title }}</h2>
+    <p><strong>Precio:</strong> ${{ object.price|floatformat:2 }}</p>
+    <p><strong>Descripción:</strong> {{ object.description }}</p>
+    <p><strong>Vendedor:</strong> {{ object.seller }}</p>
+    <p><strong>Color:</strong> {{ object.color }}</p>
+    <p><strong>Dimensiones:</strong> {{ object.product_dimensions }}</p>
+
+    <form method="POST" action="{% url 'ventas:agregar_al_carrito' object.pk %}">
+        {% csrf_token %}
+        <label for="cantidad">Cantidad:</label>
+        <input type="number" id="cantidad" name="cantidad" value="1" min="1">
+        <button type="submit">Añadir al carrito</button>
+    </form>
+
+    {% if form %}
+        {% include "forms.html" with form=form delete_url=object.get_delete_url %}
+    {% endif %}
+
+    <p><a href="{% url 'ventas:lista' %}">Volver a ventas</a></p>
+</body>
+</html>

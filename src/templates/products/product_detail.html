@@ -1,0 +1,6 @@
+{% if title %}
+<h1>{{ title }}</h1>
+{%endif%} {{ object.pk }} {{ object.title }} {{ object.slug }} 
+{% if form %}
+{%include "forms.html" with form=form delete_url=object.get_delete_url%} 
+{%endif %}

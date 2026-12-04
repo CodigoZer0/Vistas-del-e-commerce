@@ -1,0 +1,257 @@
+[
+{
+    "model": "ecommerce.productmodel",
+    "pk": 1,
+    "fields": {
+        "state": "BR",
+        "timestamp": "2026-10-06T00:18:08.265Z",
+        "updated": "2026-10-06T00:18:08.277Z",
+        "publish_timestamp": null,
+        "title": "Producto1",
+        "price": 2000.0,
+        "description": "Producto de prueba",
+        "seller": "NA",
+        "color": "Ninguno",
+        "product_dimensions": "No existen",
+        "slug": null
+    }
+},
+{
+    "model": "ecommerce.productmodel",
+    "pk": 5,
+    "fields": {
+        "state": "BR",
+        "timestamp": "2026-10-06T00:18:08.265Z",
+        "updated": "2026-10-06T00:18:08.277Z",
+        "publish_timestamp": null,
+        "title": "Computadora",
+        "price": 35000.0,
+        "description": "NA",
+        "seller": "NA",
+        "color": "NA",
+        "product_dimensions": "NA",
+        "slug": null
+    }
+},
+{
+    "model": "ecommerce.productmodel",
+    "pk": 7,
+    "fields": {
+        "state": "BR",
+        "timestamp": "2026-10-06T00:18:08.265Z",
+        "updated": "2026-10-06T00:18:08.277Z",
+        "publish_timestamp": null,
+        "title": "Producto Prueba",
+        "price": 199.0,
+        "description": "Producto de prueba con shell",
+        "seller": "NA",
+        "color": "NA",
+        "product_dimensions": "NA",
+        "slug": null
+    }
+},
+{
+    "model": "ecommerce.productmodel",
+    "pk": 8,
+    "fields": {
+        "state": "BR",
+        "timestamp": "2026-10-06T00:47:19.445Z",
+        "updated": "2026-10-06T00:47:19.445Z",
+        "publish_timestamp": null,
+        "title": "Producto Prueba 1",
+        "price": 100.99,
+        "description": "Descripcion Prueba",
+        "seller": "Vendedor Prueba",
+        "color": "N/A",
+        "product_dimensions": "N/A",
+        "slug": null
+    }
+},
+{
+    "model": "ecommerce.productmodel",
+    "pk": 9,
+    "fields": {
+        "state": "BR",
+        "timestamp": "2026-10-06T00:47:19.445Z",
+        "updated": "2026-10-06T00:47:19.445Z",
+        "publish_timestamp": null,
+        "title": "Producto Prueba 2",
+        "price": 200.99,
+        "description": "Descripcion Prueba",
+        "seller": "Vendedor Prueba",
+        "color": "N/A",
+        "product_dimensions": "N/A",
+        "slug": null
+    }
+},
+{
+    "model": "ecommerce.productmodel",
+    "pk": 10,
+    "fields": {
+        "state": "BR",
+        "timestamp": "2026-10-06T00:47:19.445Z",
+        "updated": "2026-10-06T00:47:19.445Z",
+        "publish_timestamp": null,
+        "title": "Producto Prueba 3",
+        "price": 300.99,
+        "description": "Descripcion Prueba",
+        "seller": "Vendedor Prueba",
+        "color": "N/A",
+        "product_dimensions": "N/A",
+        "slug": null
+    }
+},
+{
+    "model": "ecommerce.productmodel",
+    "pk": 11,
+    "fields": {
+        "state": "BR",
+        "timestamp": "2026-10-06T00:47:19.445Z",
+        "updated": "2026-10-06T00:47:19.445Z",
+        "publish_timestamp": null,
+        "title": "Producto Prueba 4",
+        "price": 400.99,
+        "description": "Descripcion Prueba",
+        "seller": "Vendedor Prueba",
+        "color": "N/A",
+        "product_dimensions": "N/A",
+        "slug": null
+    }
+},
+{
+    "model": "ecommerce.productmodel",
+    "pk": 12,
+    "fields": {
+        "state": "BR",
+        "timestamp": "2026-10-06T00:47:19.445Z",
+        "updated": "2026-10-06T00:47:19.445Z",
+        "publish_timestamp": null,
+        "title": "Producto Prueba 5",
+        "price": 500.99,
+        "description": "Descripcion Prueba",
+        "seller": "Vendedor Prueba",
+        "color": "N/A",
+        "product_dimensions": "N/A",
+        "slug": null
+    }
+},
+{
+    "model": "ecommerce.productmodel",
+    "pk": 13,
+    "fields": {
+        "state": "BR",
+        "timestamp": "2026-10-06T00:47:19.445Z",
+        "updated": "2026-10-06T00:47:19.445Z",
+        "publish_timestamp": null,
+        "title": "Producto Prueba 6",
+        "price": 600.99,
+        "description": "Descripcion Prueba",
+        "seller": "Vendedor Prueba",
+        "color": "N/A",
+        "product_dimensions": "N/A",
+        "slug": null
+    }
+},
+{
+    "model": "ecommerce.productmodel",
+    "pk": 14,
+    "fields": {
+        "state": "BR",
+        "timestamp": "2026-10-06T00:47:19.445Z",
+        "updated": "2026-10-06T00:47:19.445Z",
+        "publish_timestamp": null,
+        "title": "Producto Prueba 7",
+        "price": 700.99,
+        "description": "Descripcion Prueba",
+        "seller": "Vendedor Prueba",
+        "color": "N/A",
+        "product_dimensions": "N/A",
+        "slug": null
+    }
+},
+{
+    "model": "ecommerce.productmodel",
+    "pk": 15,
+    "fields": {
+        "state": "BR",
+        "timestamp": "2026-10-06T00:47:19.445Z",
+        "updated": "2026-10-06T00:47:19.445Z",
+        "publish_timestamp": null,
+        "title": "Producto Prueba 8",
+        "price": 800.99,
+        "description": "Descripcion Prueba",
+        "seller": "Vendedor Prueba",
+        "color": "N/A",
+        "product_dimensions": "N/A",
+        "slug": null
+    }
+},
+{
+    "model": "ecommerce.productmodel",
+    "pk": 16,
+    "fields": {
+        "state": "BR",
+        "timestamp": "2026-10-06T00:47:19.445Z",
+        "updated": "2026-10-06T00:47:19.445Z",
+        "publish_timestamp": null,
+        "title": "Producto Prueba 9",
+        "price": 900.99,
+        "description": "Descripcion Prueba",
+        "seller": "Vendedor Prueba",
+        "color": "N/A",
+        "product_dimensions": "N/A",
+        "slug": null
+    }
+},
+{
+    "model": "ecommerce.productmodel",
+    "pk": 17,
+    "fields": {
+        "state": "BR",
+        "timestamp": "2026-10-09T01:35:24.932Z",
+        "updated": "2026-10-09T01:35:24.932Z",
+        "publish_timestamp": null,
+        "title": "Producto Slug",
+        "price": 899.99,
+        "description": "NA",
+        "seller": "NA",
+        "color": "NA",
+        "product_dimensions": "NA",
+        "slug": "producto-slug"
+    }
+},
+{
+    "model": "ecommerce.productmodel",
+    "pk": 18,
+    "fields": {
+        "state": "BR",
+        "timestamp": "2026-10-09T01:36:57.361Z",
+        "updated": "2026-10-09T01:36:57.361Z",
+        "publish_timestamp": null,
+        "title": "Producto Slug",
+        "price": 899.99,
+        "description": "NA",
+        "seller": "NA",
+        "color": "NA",
+        "product_dimensions": "NA",
+        "slug": "producto-slug-1"
+    }
+},
+{
+    "model": "ecommerce.productmodel",
+    "pk": 19,
+    "fields": {
+        "state": "BR",
+        "timestamp": "2026-10-09T01:37:17.337Z",
+        "updated": "2026-10-09T01:37:17.337Z",
+        "publish_timestamp": null,
+        "title": "Producto Slug",
+        "price": 899.99,
+        "description": "NA",
+        "seller": "NA",
+        "color": "NA",
+        "product_dimensions": "NA",
+        "slug": "producto-slug-2"
+    }
+}
+]

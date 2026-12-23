@@ -41,6 +41,14 @@ INSTALLED_APPS = [
     "base.apps.BaseConfig", #Agregado
     "products.apps.ProductsConfig", #Agregado
     "ventas.apps.VentasConfig", #Agregado
+    "accounts.apps.AccountsConfig", #Agregado
+    "addresses.apps.AddressesConfig", #Agregado
+    "analytics.apps.AnalyticsConfig", #Agregado
+    "test_templates.apps.TestTemplatesConfig",
+    "billing.apps.BillingConfig", #Agregado
+    "carts.apps.CartsConfig", #Agregado"
+    "order.apps.OrderConfig", #Agregado
+    "forms_test.apps.FormsTestConfig", #Agregado
     "django.contrib.admin",
     "django.contrib.auth",
     "django.contrib.contenttypes",

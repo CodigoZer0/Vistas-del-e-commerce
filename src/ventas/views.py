@@ -1,10 +1,16 @@
+from datetime import timedelta
+
 from django.contrib import messages
+from django.contrib.auth.mixins import LoginRequiredMixin
 from django.db.models import Q
-from django.http import HttpResponse
+from django.http import HttpResponse, JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
+from django.utils import timezone
 from django.utils.html import escape
-from django.views.generic import DetailView, RedirectView
+from django.views.generic import DetailView, RedirectView, TemplateView, View
+
+from order.models import Order
 
 from .mixins import TemplateTitleMixin
 from .models import ItemCarrito, ProductoModel
@@ -205,3 +211,71 @@ class ProductoRedirectView(RedirectView):
     def get_redirect_url(self, *args, **kwargs):
         slug = self.kwargs.get("slug")
         return f"/ventas/producto/{slug}/"
+
+class VentasGraficoView(LoginRequiredMixin, TemplateView):
+    """Vista que renderiza la plantilla HTML con el gráfico de ventas."""
+
+    template_name = "ventas/ventas_grafico.html"
+
+    def dispatch(self, request, *args, **kwargs):
+        if request.user.is_authenticated and not request.user.is_staff:
+            return HttpResponse("No permitido", status=401)
+        return super().dispatch(request, *args, **kwargs)
+
+    def get_context_data(self, *args, **kwargs):
+        context = super().get_context_data(*args, **kwargs)
+        qs = Order.objects.all()
+        context["title"] = "Gráfico de Ventas"
+        context["recent_orders"] = qs.recent().not_refunded()[:5]
+        context["shipped_orders"] = qs.recent().not_refunded().by_status(status="shipped")[:5]
+        context["paid_orders"] = qs.recent().not_refunded().by_status(status="paid")[:5]
+        return context
+
+
+class SalesAjaxView(View):
+    """Vista que responde solicitudes GET (Ajax) con los datos de ventas en JSON."""
+
+    def get(self, request, *args, **kwargs):
+        if not request.user.is_authenticated or not request.user.is_staff:
+            return JsonResponse({"error": "No autorizado"}, status=403)
+
+        request_type = request.GET.get("type", "week")
+        labels = []
+        sales_items = []
+
+        if request_type == "week":
+            days = 7
+            qs = Order.objects.all().by_weeks_range(weeks_ago=5, number_of_weeks=5)
+            start_date = timezone.localdate() - timedelta(days=days - 1)
+            for x in range(days):
+                current_day = start_date + timedelta(days=x)
+                labels.append(current_day.strftime("%a %d/%m"))
+                day_qs = qs.filter(
+                    updated__year=current_day.year,
+                    updated__month=current_day.month,
+                    updated__day=current_day.day,
+                )
+                day_total = float(day_qs.totals_data()["total__sum"] or 0)
+                sales_items.append(day_total)
+        elif request_type == "4weeks":
+            week_labels = [
+                "Hace 4 semanas",
+                "Hace 3 semanas",
+                "Hace 2 semanas",
+                "Última semana",
+            ]
+            for label, weeks_ago in zip(week_labels, [4, 3, 2, 1]):
+                week_qs = Order.objects.all().by_weeks_range(
+                    weeks_ago=weeks_ago,
+                    number_of_weeks=1,
+                )
+                week_total = float(week_qs.totals_data()["total__sum"] or 0)
+                labels.append(label)
+                sales_items.append(week_total)
+
+        data = {
+            "labels": labels,
+            "data": sales_items,
+            "type": request_type,
+        }
+        return JsonResponse(data)

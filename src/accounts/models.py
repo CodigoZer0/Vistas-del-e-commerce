@@ -1,7 +1,7 @@
 from django.db import models
 from datetime import timedelta
 from django.conf import settings
-from django.core.urlresolvers import reverse
+from django.urls import reverse
 from django.db.models import Q
 from django.db.models.signals import pre_save, post_save
 from django.contrib.auth.models import (
@@ -84,3 +84,12 @@ class User(AbstractBaseUser):
     @property
     def is_staff(self):
         return self.admin
+
+class GuestEmail(models.Model):
+    email = models.EmailField()
+    active = models.BooleanField(default=True)
+    update = models.DateTimeField(auto_now=True)
+    timestamp = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        return self.email

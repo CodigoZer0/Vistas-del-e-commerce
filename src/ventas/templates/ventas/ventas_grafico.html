@@ -1,0 +1,83 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ title|default:"Gráfico de Ventas" }}</title>
+</head>
+<body>
+    <h1>{{ title|default:"Gráfico de Ventas" }}</h1>
+    <p><a href="{% url 'ventas:lista' %}">Volver a Gestión de Ventas</a></p>
+
+    <section>
+        <h2>Ventas de los últimos 7 días</h2>
+        <div style="max-width: 700px;">
+            <canvas
+                class="render-chart"
+                id="thisWeekSales"
+                data-url="{% url 'ventas:ventas_datos' %}"
+                data-type="week"
+                data-label="Ventas últimos 7 días ($)"
+                data-chart-type="bar"
+                width="400"
+                height="200"
+            ></canvas>
+        </div>
+    </section>
+
+    <hr>
+
+    <section>
+        <h2>Ventas de las últimas 4 semanas</h2>
+        <div style="max-width: 700px;">
+            <canvas
+                class="render-chart"
+                id="fourWeeksSales"
+                data-url="{% url 'ventas:ventas_datos' %}"
+                data-type="4weeks"
+                data-label="Ventas por semana ($)"
+                data-chart-type="line"
+                width="400"
+                height="200"
+            ></canvas>
+        </div>
+    </section>
+
+    <hr>
+
+    <section>
+        <h2>Resumen de Órdenes</h2>
+        <h3>Recientes</h3>
+        <ol>
+            {% for order in recent_orders %}
+                <li>{{ order.order_id }} - ${{ order.total }} - {{ order.updated }}</li>
+            {% empty %}
+                <li>No hay órdenes recientes.</li>
+            {% endfor %}
+        </ol>
+
+        <h3>Enviadas</h3>
+        <ol>
+            {% for order in shipped_orders %}
+                <li>{{ order.order_id }} - ${{ order.total }} - {{ order.updated }}</li>
+            {% empty %}
+                <li>No hay órdenes enviadas.</li>
+            {% endfor %}
+        </ol>
+
+        <h3>Pagadas</h3>
+        <ol>
+            {% for order in paid_orders %}
+                <li>{{ order.order_id }} - ${{ order.total }} - {{ order.updated }}</li>
+            {% empty %}
+                <li>No hay órdenes pagadas.</li>
+            {% endfor %}
+        </ol>
+    </section>
+
+    <!-- Chart.js y jQuery -->
+    {% include "js.html" %}
+    <!-- Script de Ajax para cargar los datos y renderizar los gráficos -->
+    <script src="{% static 'ventas/js/sales_chart.js' %}"></script>
+</body>
+</html>

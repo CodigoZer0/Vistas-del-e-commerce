@@ -30,6 +30,8 @@ urlpatterns = [
     path("admin/", admin.site.urls),
     path("about/", TemplateView.as_view(template_name="about.html")), #Recordar que sitios estaticos es mejor ponerlos siempre en URLS
     path("about-us/", RedirectView.as_view(url="/about/")),
+    path("forms/", include("forms_test.urls")),
+    path("test_templates/", include("test_templates.urls")),
 ]
 if not settings.TESTING:
     urlpatterns = [

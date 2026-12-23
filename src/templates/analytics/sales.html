@@ -1,10 +1,84 @@
 {% extends "base.html" %}
 
+{% block javascript %}
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+  const ctx = document.getElementById('myChart');
+
+  new Chart(ctx, {
+    type: 'bar',
+    data: {
+      labels: ['Lunes', 'Martes', 'Miercoles', 'Jueves', 'Viernes', 'Sabado', 'Domingo'],
+      datasets: [{
+        label: 'Ventas',
+        data: [12, 19, 3, 5, 2, 3, 10],
+        borderWidth: 1
+      }]
+    },
+    options: {
+      scales: {
+        y: {
+          beginAtZero: true
+        }
+      }
+    }
+  });
+</script>
+{% endblock %}
+
 {% block content %}
     <div class="row">
         <div class="col-12">
             <h1>Informacion de Ventas</h1>
         </div>
+    </div>
+
+    <div class="row">
+        <div class="col">
+            <p>Recientes</p>
+            <ol>
+                {% for order in recent_orders %}
+                <li>{{order.order_id}}
+                    {{order.total}}
+                    {{order.updated}}
+                </li>
+                {% endfor %}
+            </ol>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col">
+            <p>Enviados</p>
+            <ol>
+                {% for order in shipped_orders %}
+                <li>{{order.order_id}}
+                    {{order.total}}
+                    {{order.updated}}
+                </li>
+                {% endfor %}
+            </ol>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col">
+            <p>Pagadas</p>
+            <ol>
+                {% for order in paid_orders %}
+                <li>{{order.order_id}}
+                    {{order.total}}
+                    {{order.updated}}
+                </li>
+                {% endfor %}
+            </ol>
+        </div>
+    </div>
+
+    <div class="col">
+        <canvas class="render-chart" id="thisWeekSales" data-type"week" width = "400" height="400">
+
+        </canvas>
     </div>
 
 {% endblock  %}
